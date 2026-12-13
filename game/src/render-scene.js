@@ -445,16 +445,26 @@ function drawLineAndBobber(ctx, cast, rod, now) {
     endY = cast.fishY - 8;
   }
   const taut = cast.state === "fight";
-  ctx.strokeStyle = taut && cast.tension > 72 ? "rgba(255,120,90,0.95)" : "rgba(243,234,216,0.9)";
-  ctx.lineWidth = taut ? 2.2 : 1.6;
-  ctx.beginPath();
-  ctx.moveTo(tip.x, tip.y);
+  const curve = () => {
+    ctx.beginPath();
+    ctx.moveTo(tip.x, tip.y);
+    if (taut) {
+      const shake = cast.runState === "warning" ? Math.sin(now * 46) * 3.4 : 0;
+      ctx.quadraticCurveTo((tip.x + endX) / 2, (tip.y + endY) / 2 + shake, endX, endY);
+    } else {
+      ctx.quadraticCurveTo((tip.x + endX) / 2, Math.max(tip.y, endY) + 34, endX, endY);
+    }
+  };
   if (taut) {
-    const shake = cast.runState === "warning" ? Math.sin(now * 46) * 3.4 : 0;
-    ctx.quadraticCurveTo((tip.x + endX) / 2, (tip.y + endY) / 2 + shake, endX, endY);
-  } else {
-    ctx.quadraticCurveTo((tip.x + endX) / 2, Math.max(tip.y, endY) + 34, endX, endY);
+    // a soft halo under the taut line, so it survives thumbnail size
+    ctx.strokeStyle = "rgba(255,214,150,0.28)";
+    ctx.lineWidth = 6.5;
+    curve();
+    ctx.stroke();
   }
+  ctx.strokeStyle = taut && cast.tension > 72 ? "rgba(255,120,90,0.95)" : "rgba(243,234,216,0.95)";
+  ctx.lineWidth = taut ? 3.0 : 1.6;
+  curve();
   ctx.stroke();
 
   if (cast.state === "waiting" || cast.state === "bite" || cast.state === "flying") {

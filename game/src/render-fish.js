@@ -100,6 +100,11 @@ export function drawFish(ctx, species, x, y, dir, scale, wag, alpha = 1) {
   ctx.fillStyle = grad;
   bodyPath(ctx, len, depth, b.snout);
   ctx.fill();
+  // a warm rim along the back, so the fish reads at thumbnail size
+  ctx.strokeStyle = "rgba(255,216,160,0.65)";
+  ctx.lineWidth = Math.max(1.6, depth * 0.045);
+  bodyPath(ctx, len, depth, b.snout);
+  ctx.stroke();
   paintPattern(ctx, species, len, depth);
 
   // dorsal fin
