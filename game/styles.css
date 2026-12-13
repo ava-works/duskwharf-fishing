@@ -1,0 +1,42 @@
+/* Hallmark · genre: playful · tone: salt-air editorial · anchor: deep harbour teal */
+:root {
+  --ink: #14232b;
+  --paper: #f3ead8;
+  --harbour: #1d4e5e;
+  --harbour-deep: #0e2e3a;
+  --ember: #e8a04c;
+  --rope: #c9b48a;
+  --face-display: Georgia, "Times New Roman", serif;
+  --face-body: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--harbour-deep);
+  color: var(--paper);
+  font-family: var(--face-body);
+}
+#stage { width: min(1280px, 100%); padding: 0; }
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.5);
+  outline: none;
+  cursor: pointer;
+}
+canvas:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+#fallback {
+  margin: 10px 4px 0;
+  font-size: 0.85rem;
+  color: var(--rope);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  canvas { box-shadow: none; }
+}
